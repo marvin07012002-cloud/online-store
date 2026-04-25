@@ -48,6 +48,13 @@ public class OnlineStore {
 
     }
 
+    private static void displayProductsScreen(Scanner scanner) {
+
+    }
+
+    private static void displayCartScreen(Scanner scanner) {
+    }
+
     // Here is the inventory reader
     public static void loadInventory() {
         try {
