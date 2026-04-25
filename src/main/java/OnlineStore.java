@@ -15,19 +15,35 @@ public class OnlineStore {
 
         loadInventory();
         Scanner scanner = new Scanner(System.in);
+        boolean running =  true;
 
-        String searchName = "";
+        while(running){
+            System.out.println("Welcome to the online store");
+            System.out.println("1) Display Products");
+            System.out.println("2) Display Cart");
+            System.out.println("3) Exit");
+            System.out.println("Please choose an option");
 
-        while (!searchName.equalsIgnoreCase("0")) {
-            System.out.println("Enter a Product name, price or department. Press 0 to exit");
-            searchName = scanner.nextLine();
+            String choice = scanner.nextLine();
 
-            if (!searchName.equalsIgnoreCase("0")){
-                searchProducts(inventory, searchName);
+            switch (choice){
+                case "1":
+                    displayProductsScreen(scanner);
+                    break;
+                case "2":
+                    displayCartScreen(scanner);
+                    break;
+                case "3":
+                    running = false;
+                    break;
+                default:
+                    System.err.println("Invalid Option");
             }
 
-
         }
+
+
+
 
 
     }
@@ -78,5 +94,14 @@ public class OnlineStore {
         }
 
 
+    }
+    //To find products
+    public static Products findProductsBySku(String sku){
+        for (Products product : inventory ){
+            if (product.getSku().equalsIgnoreCase(sku)){
+                return product;
+            }
+        }
+        return null;
     }
 }
